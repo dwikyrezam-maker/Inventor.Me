@@ -45,12 +45,28 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:admin,owner'])
     ->group(function () {
 
+        // Dashboard Admin
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
+        /*
+        |--------------------------------------------------------------------------
+        | RESOURCE ROUTES (FULL CRUD)
+        |--------------------------------------------------------------------------
+        | Ini otomatis membuat:
+        | - admin.items.index
+        | - admin.items.create
+        | - admin.items.store
+        | - admin.items.edit
+        | - admin.items.update
+        | - admin.items.destroy
+        | dan seterusnya...
+        |--------------------------------------------------------------------------
+        */
+
         Route::resource('items', ItemController::class);
-        Route::resource('categories', CategoryController::class);
-        Route::resource('suppliers', SupplierController::class);
+        Route::resource('categories', CategoryController::class);   // FIXED
+        Route::resource('suppliers', SupplierController::class);    // FIXED
         Route::resource('users', AdminUserController::class);
         Route::resource('stock_movements', StockMovementController::class);
     });
@@ -105,6 +121,9 @@ Route::middleware('auth')->group(function () {
 
         return back()->with('status','Profile updated');
     })->name('profile.update');
+
+    Route::get('items/pdf', [ItemController::class, 'pdf'])->name('items.pdf');
+
 });
 
 /*

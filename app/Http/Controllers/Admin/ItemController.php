@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Item;
 use App\Models\Category;
 use Illuminate\Http\Request;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 class ItemController extends Controller
 {
     public function index()
@@ -46,5 +46,15 @@ class ItemController extends Controller
         ]);
 
         return redirect()->route('items.index')->with('success', 'Item created!');
+    }
+    public function pdf()
+    {
+        $items = Item::with(['category', 'supplier'])->get();
+
+        $pdf = Pdf::loadView('admin.items.pdf', [
+            'items' => $items
+        ]);
+
+        return $pdf->download('laporan_data_barang.pdf');
     }
 }

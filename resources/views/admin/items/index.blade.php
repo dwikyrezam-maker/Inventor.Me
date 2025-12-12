@@ -4,8 +4,11 @@
     </x-slot>
 
     <div class="p-6">
-        <a href="{{ route('admin.items.create') }}"
-           class="bg-blue-600 text-white px-4 py-2 rounded">Tambah Barang</a>
+
+            <a href="{{ route('items.pdf') }}" 
+                class="px-4 py-2 bg-red-600 text-white rounded">
+                    Cetak PDF
+            </a>
 
         <table class="w-full mt-4 bg-white shadow rounded">
             <thead>
@@ -35,7 +38,9 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="p-3 text-center">Belum ada data.</td></tr>
+                    <tr>
+                        <td colspan="4" class="p-3 text-center">Belum ada data.</td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>

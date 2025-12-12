@@ -1,66 +1,103 @@
-<x-layouts.admin>
+<x-app-layout>
+    <x-slot name="title">Add product</x-slot>
 
-    <x-slot name="title">Tambah Barang</x-slot>
+    <div class="max-w-6xl mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-6">Add product</h1>
 
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold">Tambah Barang</h1>
+        <form action="{{ route('admin.items.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            @csrf
 
-        <a href="{{ route('admin.items.index') }}"
-           class="bg-gray-300 hover:bg-gray-400 text-black px-4 py-2 rounded">
-            Kembali
-        </a>
+            <!-- GRID 2 KOLOM -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- KOLOM KIRI -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block mb-1 font-semibold">Name*</label>
+                        <input type="text" name="name"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Description</label>
+                        <textarea name="description" rows="5"
+                                  class="w-full border rounded-lg p-3 bg-gray-50"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Category*</label>
+                        <input type="text" name="category"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Price*</label>
+                        <input type="number" name="price"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN -->
+                <div class="space-y-4">
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Item code*</label>
+                        <input type="text" name="code"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Stock size*</label>
+                        <input type="number" name="stock"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 font-semibold">Stores availability*</label>
+                        <select name="store" class="w-full border rounded-lg p-3 bg-gray-50">
+                            <option value="" disabled selected>Select store…</option>
+                            <option>Warehouse A</option>
+                            <option>Warehouse B</option>
+                        </select>
+                    </div>
+
+                    <!-- AREA UPLOAD FOTO -->
+                    <div class="space-y-2">
+                        <label class="block font-semibold">Product photos*</label>
+
+                        <div class="border rounded-xl p-4 bg-gray-50 flex justify-center items-center">
+                            <img id="preview" src="" class="w-40 h-40 object-cover rounded-lg hidden">
+                            <span id="placeholder" class="text-gray-400">No image selected</span>
+                        </div>
+
+                        <input type="file" name="photo" accept="image/*"
+                               onchange="loadPreview(event)"
+                               class="w-full border rounded-lg p-3 bg-gray-50">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BUTTON -->
+            <div class="flex justify-center pt-4">
+                <button class="px-8 py-3 bg-purple-600 text-white rounded-full font-semibold">
+                    Save product
+                </button>
+            </div>
+
+        </form>
     </div>
 
-    <form action="{{ route('admin.items.store') }}" method="POST" enctype="multipart/form-data"
-          class="bg-white p-6 rounded-lg shadow-md space-y-4">
-        @csrf
+    <!-- SCRIPT PREVIEW FOTO -->
+    <script>
+        function loadPreview(event) {
+            let preview = document.getElementById('preview');
+            let placeholder = document.getElementById('placeholder');
 
-        <div>
-            <label class="block font-semibold">Nama *</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" required>
-        </div>
+            preview.src = URL.createObjectURL(event.target.files[0]);
+            preview.classList.remove('hidden');
+            placeholder.style.display = 'none';
+        }
+    </script>
 
-        <div>
-            <label class="block font-semibold">Kode Barang *</label>
-            <input type="text" name="item_code" class="w-full border rounded px-3 py-2" required>
-        </div>
-
-        <div>
-            <label class="block font-semibold">Deskripsi</label>
-            <textarea name="description" class="w-full border rounded px-3 py-2"></textarea>
-        </div>
-
-        <div>
-            <label class="block font-semibold">Stok *</label>
-            <input type="number" name="stock" class="w-full border rounded px-3 py-2" required>
-        </div>
-
-        <div>
-            <label class="block font-semibold">Harga *</label>
-            <input type="number" name="price" class="w-full border rounded px-3 py-2" required>
-        </div>
-
-        <div>
-            <label class="block font-semibold">Kategori *</label>
-            <select name="category_id" class="w-full border rounded px-3 py-2" required>
-                <option disabled selected>Pilih kategori</option>
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}">
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <div>
-            <label class="block font-semibold">Foto Produk</label>
-            <input type="file" name="photo">
-        </div>
-
-        <button class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded">
-            Simpan Barang
-        </button>
-
-    </form>
-
-</x-layouts.admin>
+</x-app-layout>

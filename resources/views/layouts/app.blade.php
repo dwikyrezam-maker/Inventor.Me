@@ -8,23 +8,28 @@
     <script src="//unpkg.com/alpinejs" defer></script>
 </head>
 
-<body class="flex bg-gray-100">
+    <body class="bg-gray-100">
 
-    {{-- Sidebar --}}
-    <x-sidebar />
+        <div class="flex">   <!-- Flex di sini, bukan pada body -->
 
-    {{-- Right area --}}
-    <div class="flex-1 flex flex-col">
+            {{-- Sidebar --}}
+            <x-sidebar />
 
-        {{-- Navbar --}}
-        <x-navbar/>
+            {{-- Right area --}}
+            <div class="flex-1 flex flex-col">
 
-        {{-- Content --}}
-        <main class="p-6">
-            {{ $slot }}
-        </main>
+                {{-- Navbar --}}
+                <x-navbar />
 
-    </div>
+                {{-- Content --}}
+                <main class="p-6">
+                    {{ $slot }}
+                </main>
 
-</body>
+            </div>
+
+        </div>
+
+    </body>
+
 </html>
